@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin OTP</title>
+<style>
+body{
+font-family:sans-serif;
+background:linear-gradient(135deg,#232526,#414345);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+.box{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:12px;
+width:320px;
+text-align:center;
+}
+input,button{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+}
+button{
+background:#00c6ff;
+color:white;
+font-weight:bold;
+}
+.otp-box{
+background:#4CAF50;
+padding:10px;
+border-radius:8px;
+margin-bottom:10px;
+font-weight:bold;
+}
+.error{
+color:#ff4d4d;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Admin OTP Verification</h2>
+
+<div class="otp-box">
+Your OTP: {{ otp }}
+</div>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+<input type="text" name="otp" placeholder="Enter OTP" required>
+<button type="submit">Verify</button>
+</form>
+
+</div>
+</body>
+</html>

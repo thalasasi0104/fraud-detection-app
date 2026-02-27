@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+body{
+font-family:sans-serif;
+background:linear-gradient(135deg,#1f4037,#99f2c8);
+padding:20px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+th{
+background:#333;
+color:white;
+}
+.fraud{
+background:#ff4d4d;
+color:white;
+}
+.safe{
+background:#4CAF50;
+color:white;
+}
+</style>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<form action="/upload_csv" method="POST" enctype="multipart/form-data">
+<input type="file" name="file" required>
+<button type="submit">Upload CSV</button>
+</form>
+
+<br><br>
+
+<table>
+<tr>
+<th>Amount</th>
+<th>Account</th>
+<th>Device</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+
+{% for t in transactions %}
+<tr class="{% if t.status == 'Fraud' %}fraud{% else %}safe{% endif %}">
+<td>{{ t.amount }}</td>
+<td>{{ t.account_number }}</td>
+<td>{{ t.device }}</td>
+<td>{{ t.location }}</td>
+<td>{{ t.status }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/logout"><button>Logout</button></a>
+
+</body>
+</html>

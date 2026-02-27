@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+<style>
+body{
+font-family:sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+.container{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+width:400px;
+text-align:center;
+}
+input,button{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+}
+button{
+background:#00c6ff;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+.fraud{background:#ff4d4d;padding:10px;border-radius:8px;}
+.safe{background:#4CAF50;padding:10px;border-radius:8px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>User Dashboard</h2>
+
+<form action="/add_transaction" method="POST">
+<input type="number" name="amount" placeholder="Enter Amount" required>
+<input type="text" name="account_number" placeholder="Account / Card Number" required>
+<input type="text" name="device" placeholder="Device" required>
+<input type="text" name="location" placeholder="Location" required>
+<button type="submit">Submit</button>
+</form>
+
+{% if result %}
+<div class="{% if result == 'Fraud' %}fraud{% else %}safe{% endif %}">
+Transaction Status: {{ result }}
+</div>
+{% endif %}
+
+<br>
+<a href="/logout"><button>Logout</button></a>
+</div>
+</body>
+</html>
